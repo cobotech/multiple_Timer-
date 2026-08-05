@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>卓タイマー ステップ1</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #12151c;
+      color: #e8eaf0;
+      display: flex;
+      justify-content: center;
+      padding-top: 60px;
+    }
+    .card {
+      background: #1a1e28;
+      border-radius: 14px;
+      padding: 24px;
+      width: 220px;
+      text-align: center;
+    }
+    .table-no { font-size: 22px; font-weight: bold; }
+    .time {
+      font-size: 36px;
+      font-variant-numeric: tabular-nums; /* 数字の幅を揃えてガタつき防止 */
+      margin: 16px 0;
+    }
+    button {
+      font-size: 16px;
+      padding: 10px 24px;
+      border-radius: 8px;
+      border: none;
+      background: #24405c;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="table-no">卓 10</div>
+    <div class="time" id="time-display">00:00</div>
+    <button id="start-btn">開始</button>
+  </div>
+
+
+  <script>
+    // ===== 部品を取得する =====
+    const timeDisplay = document.getElementById("time-display");
+    const startBtn = document.getElementById("start-btn");
+
+    // ===== 状態=====
+    let startTime = null; // 開始した時刻。まだ開始してないので null
+
+    // ===== TODO 1: 開始ボタンが押されたときの処理 =====
+    startBtn.addEventListener("click", () => {
+      startTime = Date.now();
+	  setInterval(update, 1000);
+    });
+
+    // ===== TODO 2: 1秒ごとに呼ばれて、画面の時間を更新する関数 =====
+    function update() {
+		time_spend = Date.now()-startTime;
+		time = Math.floor((time_spend/1000)/60);
+		timeDisplay.textContent = time ;
+
+      // 1. 経過ミリ秒 = Date.now() - startTime
+      // 2. 経過秒 = Math.floor(経過ミリ秒 / 1000)
+      // 3. 分 = Math.floor(経過秒 / 60)、秒 = 経過秒 % 60
+      // 4. timeDisplay.textContent = "分:秒" の形の文字列にして表示
+      //    ヒント: String(5).padStart(2, "0") とすると "05" になる
+    }
+  </script>
+
+</body>
+</html>
